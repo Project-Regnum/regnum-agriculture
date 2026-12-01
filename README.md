@@ -67,3 +67,11 @@ local Maven publication is available under Regnum coordinates.
 See [verification](docs/VERIFICATION.md), [LICENSE](LICENSE) and
 [third-party notices](THIRD_PARTY_NOTICES.md). Upstream namespaces are retained
 for save compatibility; compatibility with all third-party addons is not implied.
+
+## Project Regnum core pack
+
+Use Fabric Loader 0.20.1, Fabric API 0.116.18+1.21.1 and Java 21 for the shared
+runtime. The optional World growth bridge controls regional agriculture.
+Professions recognizes the preserved `farmersdelight` crop IDs, and Libations
+can use Agriculture ingredients. Preserve the complete world, configuration
+and upstream license notices when upgrading.
