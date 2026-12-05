@@ -1,6 +1,7 @@
 package vectorwing.farmersdelight.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import dev.sakhno.regnum.ui.client.RoyalGraphics;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
@@ -29,6 +30,7 @@ public class CookingPotScreen extends AbstractContainerScreen<CookingPotMenu> im
 {
 	private static final WidgetSprites RECIPE_BUTTON = new WidgetSprites(ResourceLocation.withDefaultNamespace("recipe_book/button"), ResourceLocation.withDefaultNamespace("recipe_book/button"));
 	private static final ResourceLocation BACKGROUND_TEXTURE = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "textures/gui/cooking_pot.png");
+	private static final ResourceLocation REGNUM_PANEL = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "textures/gui/regnum_cooking_pot.png");
 	private static final Rectangle HEAT_ICON = new Rectangle(47, 55, 17, 15);
 	private static final Rectangle PROGRESS_ARROW = new Rectangle(89, 25, 0, 17);
 
@@ -113,8 +115,8 @@ public class CookingPotScreen extends AbstractContainerScreen<CookingPotMenu> im
 
 	@Override
 	protected void renderLabels(GuiGraphics gui, int mouseX, int mouseY) {
-		super.renderLabels(gui, mouseX, mouseY);
-		gui.drawString(this.font, this.playerInventoryTitle, 8, (this.imageHeight - 96 + 2), 4210752, false);
+		RoyalGraphics.line(gui, font, title, titleLabelX, titleLabelY, imageWidth - titleLabelX - 8, RoyalGraphics.GOLD);
+		gui.drawString(this.font, this.playerInventoryTitle, 8, this.imageHeight - 94, RoyalGraphics.INK, false);
 	}
 
 	@Override
@@ -124,7 +126,8 @@ public class CookingPotScreen extends AbstractContainerScreen<CookingPotMenu> im
 		if (this.minecraft == null)
 			return;
 
-		gui.blit(BACKGROUND_TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+		gui.blit(REGNUM_PANEL, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 176, 166);
+		RoyalGraphics.rim(gui, leftPos, topPos, imageWidth, imageHeight, RoyalGraphics.Metal.FRAME);
 
 		if (this.menu.isHeated()) {
 			gui.blit(BACKGROUND_TEXTURE, this.leftPos + HEAT_ICON.x, this.topPos + HEAT_ICON.y, 176, 0, HEAT_ICON.width, HEAT_ICON.height);

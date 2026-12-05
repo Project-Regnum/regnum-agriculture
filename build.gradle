@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.16.3'
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.4'
     id 'maven-publish'
 }
 
@@ -109,7 +109,11 @@ repositories {
     mavenCentral()
 }
 
+def regnumUiJar = file(providers.gradleProperty('regnum_ui_jar')
+        .orElse('../regnum-ui/build/libs/regnum-ui-0.2.3.jar').get())
+
 dependencies {
+    modImplementation files(regnumUiJar)
     testImplementation platform("org.junit:junit-bom:5.11.4")
     testImplementation "org.junit.jupiter:junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"

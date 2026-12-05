@@ -51,6 +51,7 @@
   ],
   "accessWidener": "farmersdelight.classtweaker",
   "depends": {
+    "regnum-ui": "0.2.3",
     "java": ">=21",
     "fabricloader": ">=0.19.2",
     "fabric-api": "*",

@@ -6,7 +6,7 @@ stoves, knives, crops, wild plants, rich soil, meals, furniture, recipes and loo
 are preserved. This is an independent Regnum mod, with upstream attribution.
 
 Install the normal `regnum-agriculture-1.0.0.jar` on server and clients alongside
-Fabric API for 1.21.1 and Fabric Loader 0.20.1 or newer (the latter is required by
+Regnum UI 0.2.3, Fabric API for 1.21.1 and Fabric Loader 0.20.1 or newer (the latter is required by
 the tested World build). Do not install the sources JAR or a separate Farmer's
 Delight: Agriculture provides `farmersdelight` itself. Existing registry IDs,
 network channels and `farmersdelight-common.json` / client configuration names
@@ -50,7 +50,7 @@ with beef stew's 12 nutrition, 0.8 modifier and three minutes. This creates a
 longer-lasting vegetable meal for travel/work using the existing effect system,
 without additional combat buffs or a new economy/buff framework.
 
-Build and isolated validation, using a Java 21 JDK:
+Build and isolated validation, using JDK 25 for Gradle and Java 21 for compilation and Minecraft:
 
 ```sh
 ./gradlew build
